@@ -1,6 +1,5 @@
 import stim
-
-circuit = stim.Circuit()
+circuit = stim.Circuit.generated("color_code:memory_xyz", distance=3, rounds=3)
 #adds an error to the first qubit
 circuit.append_operation("X", [6])
 #check for Z errors
@@ -18,6 +17,9 @@ circuit.append_operation("CNOT", [3,12])
 circuit.append_operation("CNOT", [4,12])
 circuit.append_operation("CNOT", [5,12])
 circuit.append_operation("CNOT", [6,12])
+
+#Measure the ancilla qubits
+circuit.append_operation("M", [7,8,9])
 
 #check for X errors
 circuit.append_operation("H", [7])
@@ -41,12 +43,9 @@ circuit.append_operation("CNOT", [9,5])
 circuit.append_operation("CNOT", [9,6])
 circuit.append_operation("H", [9])
 
-circuit.append_operation("M", [7])
-circuit.append_operation("M", [8])
-circuit.append_operation("M", [9])
-circuit.append_operation("M", [10])
-circuit.append_operation("M", [11])
-circuit.append_operation("M", [12])
+#Measure the ancilla qubits
+circuit.append_operation("MX", [10,11,12])
+
 
 print(circuit)
 print(circuit.compile_sampler().sample(1))
