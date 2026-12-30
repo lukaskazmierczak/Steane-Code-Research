@@ -19,7 +19,7 @@ circuit.append_operation("CNOT", [5,12])
 circuit.append_operation("CNOT", [6,12])
 
 #Measure the ancilla qubits
-circuit.append_operation("M", [7,8,9])
+circuit.append_operation("M", [10,11,12])
 
 #check for X errors
 circuit.append_operation("H", [7])
@@ -44,7 +44,7 @@ circuit.append_operation("CNOT", [9,6])
 circuit.append_operation("H", [9])
 
 #Measure the ancilla qubits
-circuit.append_operation("MX", [10,11,12])
+circuit.append_operation("MX", [7,8,9])
 
 
 print(circuit)
